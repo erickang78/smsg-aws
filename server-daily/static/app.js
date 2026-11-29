@@ -573,8 +573,29 @@ async function showGroupingHistory(gameId){
   const dateFormat=new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Seoul'});
   content.innerHTML=history.length?history.map((entry,index)=>`<details class="card"${index===0?' open':''}>
    <summary><b>${entry.version}차 편성</b> · ${entry.saved_at?esc(dateFormat.format(new Date(entry.saved_at))):'이력 기능 추가 전 저장'}</summary>
+   ${entry.is_current?'<p class="note">현재 편성</p>':`<button type="button" class="primary" data-use-grouping="${esc(entry.id)}">사용</button>`}
    ${entry.groups.map((group,i)=>`<p><b>${i+1}조</b> · ${group.map(member=>esc(member.name)).join(', ')}</p>`).join('')}
   </details>`).join(''):'<p class="note">저장된 조편성 이력이 없습니다.</p>';
+  const buttons=[...content.querySelectorAll('[data-use-grouping]')];
+  const message=document.createElement('p');
+  message.className='note';
+  content.prepend(message);
+  buttons.forEach(button=>button.onclick=async()=>{
+   if(!confirm('이 조편성을 현재 편성으로 사용할까요?'))return;
+   buttons.forEach(item=>item.disabled=true);
+   message.textContent='';
+   try{
+    await api('game-grouping-history','POST',{id:gameId,history_id:Number(button.dataset.useGrouping)});
+    dialog.close();
+    await refresh();
+    status('선택한 조편성을 적용했습니다.');
+   }catch(error){
+    if(dialog.open)message.textContent=error.message;
+    else status(error.message);
+   }finally{
+    buttons.forEach(item=>item.disabled=false);
+   }
+  });
  }catch(error){content.textContent=error.message}
 }
 

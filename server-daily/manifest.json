@@ -7,7 +7,7 @@
     },
     {
       "path": "app.py",
-      "sha256": "3faf7d962e10e89c9d7aec06c1e75332dfdd8e21fcae64fc8e0fcfe646da42e2"
+      "sha256": "de7614f5e3cb0e36c159890f7f749bda932a5756efff8d7476e8339f28fd924d"
     },
     {
       "path": "backup-tools/backup_to_s3.py",
@@ -79,7 +79,7 @@
     },
     {
       "path": "golfzon-courses.json",
-      "sha256": "016e96be6e38fead022de1edd263448d347959e42f9bc042808d364f46d8c0a0"
+      "sha256": "4b1deb402225a2f74aafedfe52e520e5417bd58a671183140c39865522fd01af"
     },
     {
       "path": "golfzon_results.py",
@@ -87,7 +87,7 @@
     },
     {
       "path": "grouping_history.py",
-      "sha256": "7404587648dd709622d1be050587e39600974d8fa6dd7e96852420b31cf45be7"
+      "sha256": "b1882b1d9730376ababb1371174e834deca6b43f8e192f864de89953b63f84c1"
     },
     {
       "path": "historical-scores.json",
@@ -115,11 +115,11 @@
     },
     {
       "path": "static/app.js",
-      "sha256": "3bb4b4ccd8db7ed5f7797cf30bb9e2c25697cf096c69e27dc0c37d4809c96da0"
+      "sha256": "78e6cd8a99e3aba351c6fb3f0afd1472ddec3aa5b544e1783bc0e0c2176a9f70"
     },
     {
       "path": "static/index.html",
-      "sha256": "aeaa5763dde1848db16bf81c6f9ef75ad488914262a609e4cc4fe862a6d5e456"
+      "sha256": "4a3fd2a3c6f859de3c3ad5306ee6cfc9e8a001898bd36792d4a810d64c73a119"
     },
     {
       "path": "static/share.css",

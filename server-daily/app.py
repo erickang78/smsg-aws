@@ -195,6 +195,10 @@ def application(environ,start_response):
     if not c.execute('SELECT 1 FROM games WHERE id=? AND deleted_at IS NULL',(game_id,)).fetchone():
      return send({'error':'경기를 찾을 수 없습니다.'},'404 Not Found')
     return send({'history':list_grouping_history(c,game_id)})
+   if path=='/api/game-grouping-history' and method=='POST':
+    from grouping_history import use_grouping_history
+    use_grouping_history(c,body.get('id'),body.get('history_id'),protect_group_scores=True)
+    return send({'ok':True})
    if path=='/api/game-groupings' and method=='PUT':
     return send(update_game_grouping(c,str(body['id']),body.get('groups')))
    if path=='/api/game-groupings' and method=='POST':
