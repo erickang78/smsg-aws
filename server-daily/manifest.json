@@ -79,7 +79,7 @@
     },
     {
       "path": "golfzon-courses.json",
-      "sha256": "49bf92acb29ba6809d6f8ef851ac6de6016cd5d60e9b6bb93d79a3f4bcae4352"
+      "sha256": "2e23679431a295f87a6f62f1ad054008fbd8a280ce908e58cc213d54856b60bd"
     },
     {
       "path": "golfzon_results.py",
@@ -99,7 +99,7 @@
     },
     {
       "path": "kakao_login_bridge.py",
-      "sha256": "c8cb8a638601f51062ec71929a5443937da9641b55a9392b93d6a710d35ab143"
+      "sha256": "fbfddd702b0b35523b7bef08a222cf74476ef0643c3f529722f89812038f7fdc"
     },
     {
       "path": "requirements.txt",
